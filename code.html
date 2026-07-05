@@ -1,0 +1,373 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Aura &amp; Thread | AI Personal Stylist</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@100..900&amp;family=Hanken+Grotesk:wght@100..900&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px;
+        }
+        .editorial-shadow {
+            box-shadow: 0px 12px 32px rgba(26, 26, 26, 0.05);
+        }
+        .grain-overlay {
+            background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F9F7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #dbdad9;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#261900",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f2f0f0",
+                        "surface-tint": "#5f5e5e",
+                        "tertiary": "#000000",
+                        "surface-bright": "#fbf9f9",
+                        "on-tertiary-container": "#868382",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#e5e2e1",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "surface": "#fbf9f9",
+                        "tertiary-fixed": "#e6e2df",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#c4c7c7",
+                        "primary-container": "#1c1b1b",
+                        "on-secondary-container": "#785a1a",
+                        "inverse-surface": "#303031",
+                        "on-tertiary-fixed": "#1c1b1a",
+                        "secondary-fixed-dim": "#e9c176",
+                        "inverse-primary": "#c8c6c5",
+                        "on-surface": "#1b1c1c",
+                        "on-background": "#1b1c1c",
+                        "on-primary-fixed-variant": "#474746",
+                        "secondary": "#775a19",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f5f3f3",
+                        "on-secondary-fixed-variant": "#5d4201",
+                        "surface-variant": "#e3e2e2",
+                        "error-container": "#ffdad6",
+                        "background": "#fbf9f9",
+                        "outline": "#747878",
+                        "on-primary-container": "#858383",
+                        "tertiary-container": "#1c1b1a",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e3e2e2",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#ffdea5",
+                        "surface-dim": "#dbdad9",
+                        "on-surface-variant": "#444748",
+                        "surface-container": "#efeded",
+                        "on-tertiary-fixed-variant": "#484645",
+                        "secondary-container": "#fed488",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e9e8e7",
+                        "on-primary-fixed": "#1c1b1b",
+                        "tertiary-fixed-dim": "#cac6c4",
+                        "primary": "#000000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "stack-sm": "16px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "stack-md": "32px",
+                        "stack-lg": "80px",
+                        "container-max": "1280px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk"],
+                        "label-md": ["Hanken Grotesk"],
+                        "headline-lg": ["EB Garamond"],
+                        "headline-md": ["EB Garamond"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["EB Garamond"],
+                        "display-lg": ["EB Garamond"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.03em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<div class="grain-overlay fixed inset-0 z-[100]"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-surface">
+<div class="flex justify-between items-center px-margin-mobile h-16 w-full max-w-container-max mx-auto">
+<button class="transition-all duration-300 ease-in-out hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md-mobile tracking-tight text-primary dark:text-primary-fixed-dim">Aura &amp; Thread</h1>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden flex items-center justify-center border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A close-up, high-fashion portrait of a sophisticated woman with sharp features and a clean, minimalist aesthetic. The lighting is soft and warm, highlighting the texture of her skin and a subtle, premium jewelry piece. She wears a cream silk blouse that matches the overall light-mode luxury color palette of soft whites and golds." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBD88VxcPzMKFflNkE8kVqJ4_3TLSgrpK-Bd_2_kr4SD9uuQdtRq1-YRpdPGWwsoXz_Ag_o-ShHppvytGBFw_Cmz0KK6ceI96pCUI2mngXy2SiL0iaHVSI_D9vt5IZ763kr0T1l-HlUiz29uK4HDZVzZ2ncDWFTjEOXF8I7RRMu8Jk7xlGMTTFcf6_Z9oVownAOH6snO4jZfPMOEB4Vh31OeBSFRIWQQ8nS9H_mrU2x_xFauLOm2Dph1Q">
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-16 pb-24 md:pb-0">
+<!-- Hero Section -->
+<section class="relative h-[85vh] w-full flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/40 to-transparent z-10"></div>
+<img class="w-full h-full object-cover" alt="A high-end fashion editorial photo of a joyful model wearing a vibrant, stylish, and cheerful contemporary outfit for a luxury personal stylist app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkfLQbk4LeK7CE3hPE9mTaXo5YffEEwfet5rCiUE1cnVeustmBm8m8N7ZL3GyqMdLW1T6lSwEzjVPGS3WRIk9zlcSie1ZX_kHtSKtkCcrpqeJuBkv0wkI4VWXip5-QV7C6FiYR3hOXElhoJAIlDHQMXoqMrT4q-J2a6CTD7SVypqvvKDzPzj8NrjyghkLwkaLffZAjU2RvZ6b7nZTWhO5qWlYVKC0AjL5AnOEfrgKq9ZvmELi0wWNCcg">
+</div>
+<div class="relative z-20 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="max-w-2xl">
+<span class="inline-block font-label-md text-label-md text-secondary mb-4 uppercase tracking-[0.2em]">The Future of Personal Style</span>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-6 leading-[1.1]">Elegance, <br><span class="italic text-primary">Intelligently</span> Defined.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-lg">
+                        Meet your new digital couturier. Aura &amp; Thread leverages advanced AI to analyze your unique proportions and personal aesthetic, curating a timeless wardrobe that evolves with you.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary text-on-primary px-8 py-4 font-label-md text-label-md rounded transition-all hover:opacity-90 active:scale-95 shadow-lg">
+                            Start Style Analysis
+                        </button>
+<button class="border border-primary text-primary px-8 py-4 font-label-md text-label-md rounded transition-all hover:bg-primary hover:text-on-primary active:scale-95">
+                            View Lookbook
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats / Features Bar -->
+<section class="bg-surface-container py-stack-md border-y border-outline-variant/30">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="flex flex-col items-center text-center p-4">
+<span class="font-headline-md text-primary mb-2">98%</span>
+<p class="font-label-sm text-on-surface-variant uppercase tracking-widest">Fit Accuracy</p>
+</div>
+<div class="flex flex-col items-center text-center p-4 border-y md:border-y-0 md:border-x border-outline-variant/30">
+<span class="font-headline-md text-primary mb-2">2.5k+</span>
+<p class="font-label-sm text-on-surface-variant uppercase tracking-widest">Premium Brands</p>
+</div>
+<div class="flex flex-col items-center text-center p-4">
+<span class="font-headline-md text-primary mb-2">Daily</span>
+<p class="font-label-sm text-on-surface-variant uppercase tracking-widest">Trend Analysis</p>
+</div>
+</div>
+</section>
+<!-- Trend Highlights (Bento Grid) -->
+<section class="py-stack-lg max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Trend Highlights</h3>
+<p class="font-body-md text-on-surface-variant mt-2">Curated insights from our global fashion intelligence.</p>
+</div>
+<a class="hidden md:block font-label-md text-primary border-b border-secondary pb-1 hover:text-secondary transition-colors" href="#">See All Trends</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter h-auto md:h-[600px]">
+<!-- Main Trend Card -->
+<div class="md:col-span-8 group relative overflow-hidden rounded bg-surface-container-lowest editorial-shadow">
+<div class="absolute inset-0">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A wide-angle minimalist fashion shot of three models walking in a sun-drenched concrete architectural space. They are wearing monochromatic linen suits in shades of soft cream, sand, and stone. The image has a warm, desaturated color grade with high-key lighting, emphasizing the tactile luxury of the fabric and the clean, rhythmic lines of the architecture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdTXZnPLZX4J9427Uk5t4k4vz7P_fGzUkrmuuTFUbxvUaOz2i_SWWP7T7UTuf6KNrxNXljyCwepugQISIJPE75YS4JvlbdwsgR0UP2iqxSd8iIJpiEItZoW3oB2lQM-USGCJP3Es4cIqJdqMP7S6QZhxX8lIjHq_zRNuAsoWpdBEemxZVu3QMyFUkzvpQzWB6364ohAb08LvcXZ64tZYvP8tsquPeel1SiW61tD9vZ10v_yXp599RxnA">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+</div>
+<div class="absolute bottom-0 left-0 p-8">
+<span class="inline-block bg-secondary-container text-on-secondary-container px-3 py-1 font-label-sm text-label-sm mb-4">SEASONAL PICK</span>
+<h4 class="font-headline-md text-white mb-2">Modern Minimalism: The Linen Revival</h4>
+<p class="text-white/80 max-w-md font-body-md">Discover how sustainable fibers are redefining luxury in the modern workplace.</p>
+</div>
+</div>
+<!-- Secondary Trend Cards Column -->
+<div class="md:col-span-4 grid grid-rows-2 gap-gutter">
+<div class="group relative overflow-hidden rounded bg-surface-container-lowest editorial-shadow">
+<div class="absolute inset-0">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A close-up focus on a luxury leather handbag and a pair of minimalist gold earrings resting on a white marble surface. The lighting is crisp and bright, highlighting the fine grain of the leather and the polished sheen of the gold. The composition is clean and editorial, using a sophisticated palette of deep charcoal and soft gold accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADty939ASgnqLWZjq5G0NU91RXbJNEFUj4GS0BFQoQKe1y16mVEk1auT-6aODOViEliN51HUloqlvZ54v1JLadWZBunBs-CcrTSR3h2FXlyvIKl02QxuxFg_7vGWj3bj6-vSPvPmXTn_8U_5o7Q2TYPClyol57gwES2FxCDHbkt0la_KlY6H7knsv_bv3CaSMI07B0p25ZccqE7dya1AV6LqThKB_kY81DoVxvypk_nMn3bL9eiyeAPA">
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+</div>
+<div class="absolute inset-0 p-6 flex flex-col justify-end">
+<h4 class="font-label-md text-white tracking-widest uppercase">The Accessory Edit</h4>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded bg-surface-container-lowest editorial-shadow">
+<div class="absolute inset-0">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A cinematic portrait of a person in a high-tech studio environment, with subtle digital light patterns projected onto their face. They are wearing an avant-garde garment with a complex weave. The mood is futuristic and discerning, illustrating the intersection of technology and fashion with a soft-focus background and premium warm highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBU4tNp_1HrZEXLzjdAMjmbEsO2dOCIhqgsUbtsL0-WQ3cfVIQSbj-chcNbngINT7utBSBZFjuOW5flVbHfppPA0mBAayC6OIjoPXKtdUvlQOVB0qbvMfAVzhjQz6lO34Rlp8FGx9xmC2N0f5y_6sVZvbyj_DLasrR77cwSC8t60J_QQKhP4qW3ljypuMac037oSPBvrEOi8cy19NBPJ8QrZSFhM3-GzG2Zguh_waEbkjV5wXYDwpHGlA">
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+</div>
+<div class="absolute inset-0 p-6 flex flex-col justify-end">
+<h4 class="font-label-md text-white tracking-widest uppercase">AI Style Reports</h4>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Style Tips Section -->
+<section class="py-stack-lg bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16">
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Stylist Advice</h3>
+<div class="w-12 h-1 bg-secondary mx-auto mt-4"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Tip 1 -->
+<div class="bg-surface p-8 editorial-shadow border border-outline-variant/10 hover:border-secondary transition-colors group">
+<span class="material-symbols-outlined text-secondary mb-6 block text-4xl" data-icon="auto_awesome">auto_awesome</span>
+<h5 class="font-label-md text-primary mb-3">Color Harmony</h5>
+<p class="font-body-md text-on-surface-variant leading-relaxed">Master the 60-30-10 rule for perfectly balanced monochromatic looks.</p>
+</div>
+<!-- Tip 2 -->
+<div class="bg-surface p-8 editorial-shadow border border-outline-variant/10 hover:border-secondary transition-colors group">
+<span class="material-symbols-outlined text-secondary mb-6 block text-4xl" data-icon="architecture">architecture</span>
+<h5 class="font-label-md text-primary mb-3">Proportional Play</h5>
+<p class="font-body-md text-on-surface-variant leading-relaxed">Balancing volume: pairing wide-leg trousers with structured knits.</p>
+</div>
+<!-- Tip 3 -->
+<div class="bg-surface p-8 editorial-shadow border border-outline-variant/10 hover:border-secondary transition-colors group">
+<span class="material-symbols-outlined text-secondary mb-6 block text-4xl" data-icon="eco">eco</span>
+<h5 class="font-label-md text-primary mb-3">Sustainable Curating</h5>
+<p class="font-body-md text-on-surface-variant leading-relaxed">Building a 'Ten-Year Wardrobe' with quality investment pieces.</p>
+</div>
+<!-- Tip 4 -->
+<div class="bg-surface p-8 editorial-shadow border border-outline-variant/10 hover:border-secondary transition-colors group">
+<span class="material-symbols-outlined text-secondary mb-6 block text-4xl" data-icon="history">history</span>
+<h5 class="font-label-md text-primary mb-3">Archival Trends</h5>
+<p class="font-body-md text-on-surface-variant leading-relaxed">Incorporating vintage silhouettes into modern daily wear.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-stack-lg bg-surface">
+<div class="max-w-4xl mx-auto px-margin-mobile text-center">
+<div class="p-12 border border-outline-variant/30 rounded relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 opacity-10">
+<span class="material-symbols-outlined text-9xl" data-icon="flare">flare</span>
+</div>
+<h3 class="font-headline-md text-on-surface mb-6 italic">Ready to find your signature Aura?</h3>
+<p class="font-body-lg text-on-surface-variant mb-10">Our AI is ready to begin your comprehensive aesthetic consultation.</p>
+<button class="bg-primary text-on-primary px-12 py-5 font-label-md text-label-md rounded transition-all hover:scale-105 active:scale-95 shadow-xl">
+                        Start Your Analysis
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-4 pb-safe bg-surface-bright dark:bg-surface-container-low shadow-[0px_-4px_16px_rgba(26,26,26,0.04)]">
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-semibold active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed-dim active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="flare">flare</span>
+<span class="font-label-sm text-label-sm mt-1">Analyze</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed-dim active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="checkroom">checkroom</span>
+<span class="font-label-sm text-label-sm mt-1">Closet</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed-dim active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+<!-- Navigation Drawer (Desktop Hidden by default, triggered by Menu) -->
+<div class="fixed inset-0 bg-black/40 z-[60] hidden opacity-0 transition-opacity duration-300" id="drawer-overlay"></div>
+<aside class="fixed top-0 left-0 h-full w-80 bg-surface dark:bg-surface-container z-[70] -translate-x-full transition-transform duration-300 flex flex-col p-6 shadow-lg" id="side-drawer">
+<div class="flex items-center gap-4 mb-10 pb-6 border-b border-outline-variant/30">
+<div class="w-12 h-12 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional fashion stylist's profile portrait with a neutral background. The lighting is soft and flattering, typical of a high-end editorial headshot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUGSqWua6P-OO_4Ta-ifAYj_qdB3WVB4MxLEeQT1dlxfmfXUNoIhLKeF86pPUVb_EPPcUAV8ZF6Tt2-tadNj3RADTshB73tcu2hF0pnjBg9E7lrMoc-iLi6SfiMMTseAnLfDHvthd7XpSIUYjZDXHdpSeHmcIn0wUvwWpKQTZve6vhDrWmrI_fea-aESKMjY4wD91eich1njok8RO5_IO-WyCaesPpQJichBoPE71HkaUzHrYCE_LX_g">
+</div>
+<div>
+<h4 class="font-label-md text-primary">Aura Member</h4>
+<p class="text-xs text-on-surface-variant">Premium Stylist Access</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-4 p-4 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="person_edit">person_edit</span>
+<span class="font-body-md text-body-md">My Style Profile</span>
+</a>
+<a class="flex items-center gap-4 p-4 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="history">history</span>
+<span class="font-body-md text-body-md">Style History</span>
+</a>
+<a class="flex items-center gap-4 p-4 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-4 p-4 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="help_outline">help_outline</span>
+<span class="font-body-md text-body-md">Help Support</span>
+</a>
+</nav>
+<div class="pt-6 border-t border-outline-variant/30">
+<button class="w-full text-center py-3 font-label-md text-on-surface-variant hover:text-primary transition-colors" id="close-drawer">
+                Close
+            </button>
+</div>
+</aside>
+<script>
+        const menuBtn = document.querySelector('button .material-symbols-outlined[data-icon="menu"]').parentElement;
+        const drawer = document.getElementById('side-drawer');
+        const overlay = document.getElementById('drawer-overlay');
+        const closeBtn = document.getElementById('close-drawer');
+
+        function openDrawer() {
+            drawer.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+            setTimeout(() => overlay.classList.add('opacity-100'), 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDrawer() {
+            drawer.classList.add('-translate-x-full');
+            overlay.classList.remove('opacity-100');
+            setTimeout(() => overlay.classList.add('hidden'), 300);
+            document.body.style.overflow = 'auto';
+        }
+
+        menuBtn.addEventListener('click', openDrawer);
+        overlay.addEventListener('click', closeDrawer);
+        closeBtn.addEventListener('click', closeDrawer);
+
+        // Smooth scroll micro-interaction
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                if (btn.classList.contains('bg-primary')) {
+                    btn.style.boxShadow = '0 10px 25px rgba(0,0,0,0.2)';
+                }
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.boxShadow = '';
+            });
+        });
+    </script>
+
+
+</body></html>
